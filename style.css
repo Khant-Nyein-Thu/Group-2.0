@@ -1,0 +1,159 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #6e00ff, #f500d1);
+  color: #eee;
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 60px 20px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+}
+
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px #f500d1, 0 0 20px #6e00ff;
+  animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from {
+    text-shadow: 0 0 10px #f500d1;
+  }
+  to {
+    text-shadow: 0 0 20px #6e00ff;
+  }
+}
+
+header p {
+  font-size: 1.2rem;
+  color: #ddd;
+}
+
+/* Cards Grid */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  padding: 50px 10%;
+}
+
+/* Individual Card */
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  padding: 30px 20px;
+  transition: transform 0.3s ease;
+  backdrop-filter: blur(10px);
+  color: #fff;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 20px #f500d1;
+}
+
+/* Profile Image */
+.card img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  position: relative;
+  border: 4px solid transparent;
+  background: linear-gradient(135deg, #f500d1, #6e00ff);
+  padding: 4px;
+  box-shadow: 0 0 15px #f500d1, 0 0 30px #6e00ff;
+  animation: glowPulse 2s infinite alternate;
+  transition: transform 0.4s ease;
+  cursor: pointer;
+}
+
+.card img:hover {
+  transform: rotateZ(3deg) scale(1.05);
+}
+
+@keyframes glowPulse {
+  from {
+    box-shadow: 0 0 10px #f500d1, 0 0 20px #6e00ff;
+  }
+  to {
+    box-shadow: 0 0 20px #ff00ff, 0 0 40px #9a00ff;
+  }
+}
+
+/* Text */
+.card h2 {
+  font-size: 1.4rem;
+  margin: 10px 0 5px;
+  color: #ffffff;
+}
+
+.card p {
+  font-size: 1rem;
+  color: #ccc;
+  margin-bottom: 8px;
+}
+
+/* Preview Popup */
+.profile-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.preview {
+  display: none;
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.preview img {
+  width: 200px;
+  height: 200px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px #f500d1;
+  border: 4px solid #fff;
+  background: #fff;
+}
+
+/* Hover to show preview */
+.profile-wrapper:hover .preview {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #1a001f;
+  color: #ccc;
+}
